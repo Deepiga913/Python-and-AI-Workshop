@@ -1,0 +1,60 @@
+# AI & LLM Training Exercises
+
+This repository contains the completed exercises and outputs for **Day 01** (Environment Setup, Groq API, and Local Ollama) and **Day 02** (Support-Ticket Classifier Evaluation).
+
+---
+
+## Folder Structure
+
+```text
+├── DAY-01/
+│   ├── .venv/               # Python virtual environment
+│   ├── groq/                # Groq API Python scripts and outputs
+│   ├── ollama/              # Local Ollama CLI & REST API outputs
+│   └── venv_setup.txt       # Original virtual environment setup instructions
+│
+└── DAY-02/
+    ├── tickets.json         # 5 labeled fictional support tickets
+    ├── compare.py           # Zero-shot vs. Few-shot comparison script
+    ├── compare_output.txt   # Output and routing scores from compare.py
+    ├── json_test.py         # Strict JSON template evaluation script
+    ├── jsonTest_output.txt  # Output and valid JSON score from json_test.py
+    └── submission.txt       # Final summary of prompts, scores, and limitations
+```
+
+---
+
+## DAY-01: Environment Setup, Groq & Ollama
+
+### 1. Virtual Environment Setup (macOS)
+Created an isolated Python environment inside `DAY-01/.venv` and installed the required `llm` and `llm-groq` packages:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade pip
+pip install llm llm-groq requests
+```
+
+### 2. Groq API Exercises (`DAY-01/groq/`)
+Configured the Groq API key (`llm keys set groq` and `export GROQ_API_KEY=...`) and ran the following scripts, saving each output with `tee`:
+* **`1_groq_demo.py`** — Basic single-prompt API call using `llm`.
+* **`2_groq_message_response.py`** — Stateless API calls using a `system` prompt (`tutor_rule`).
+* **`3_groq_chat.py`** — Stateful multi-turn conversation using `model.conversation()`.
+* **`request_api.py`** — Direct HTTP POST request to Groq's `/chat/completions` endpoint using `requests`.
+
+### 3. Local Ollama Exercises (`DAY-01/ollama/`)
+Installed Ollama on macOS, started the local server (`ollama serve`), and tested the `llama3.2` model locally:
+* Verified installation and server status (`ollama --version`, `curl http://localhost:11434`).
+* Ran interactive chat (`ollama run llama3.2`) and single-prompt CLI commands.
+* Tested programmatic local inference via `curl` against `http://localhost:11434/api/chat`.
+
+---
+
+## DAY-02: Support-Ticket Classifier Assignment
+
+All four parts of the assignment are stored inside `DAY-02/` and executed using the active `.venv` from `DAY-01/`:
+
+1. **Test Dataset (`tickets.json`):** Created 5 fictional support tickets pre-labeled across `Billing`, `Technical`, and `Account`.
+2. **Zero-Shot vs. Few-Shot (`compare.py` → `compare_output.txt`):** Evaluated both prompting strategies on the same 5 tickets with `temperature=0` fixed for a fair comparison.
+3. **JSON Template Test (`json_test.py` → `jsonTest_output.txt`):** Enforced a strict `{"category": "<label>"}` JSON output format and counted valid `json.loads()` responses.
+4. **Final Submission (`submission.txt`):** Compiled both prompts, both routing scores (`X/5`), the valid JSON score (`X/5`), and one key limitation.

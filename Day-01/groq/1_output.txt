@@ -1,0 +1,12 @@
+**Artificial intelligence (AI) is a way of making computers think and act a bit like people.**  
+
+- **What it does:** It lets a machine learn from data, recognize patterns, make decisions, and solve problems—sometimes even without being told exactly how to do each step.  
+- **How it works (in simple terms):** Imagine you teach a child to recognize cats by showing lots of pictures. Over time, the child learns the common features of a cat and can point out new cats they’ve never seen before. AI does the same thing, but the “learning” happens inside computer programs called *models* that adjust themselves based on the examples they’re given.  
+- **Everyday examples:**  
+  - Voice assistants (Siri, Alexa) understand spoken words and respond.  
+  - Recommendation systems (Netflix, Spotify) suggest movies or songs you might like.  
+  - Spam filters decide which emails are junk.  
+  - Self‑driving cars interpret road signs and decide when to brake or turn.  
+- **Why it matters:** By handling tasks that involve pattern‑recognition, prediction, or quick decision‑making, AI can help us work faster, make better choices, and automate repetitive jobs.
+
+In short, AI is **software that learns from experience and uses that knowledge to perform tasks that normally require human intelligence.**

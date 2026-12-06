@@ -1,0 +1,30 @@
+=== SUPPORT-TICKET CLASSIFIER SUBMISSION ===
+
+1. PROMPTS USED
+
+Zero-Shot Prompt:
+"Classify the support ticket into exactly one category: Billing, Technical, or Account. Reply with only the category name."
+
+Few-Shot Prompt:
+"Classify the support ticket into exactly one category: Billing, Technical, or Account. Reply with only the category name.
+
+Examples:
+Ticket: 'I need a refund for last month.' -> Billing
+Ticket: 'The dashboard won't load on Safari.' -> Technical
+Ticket: 'I forgot my password and need a reset.' -> Account"
+
+----------------------------------------
+
+2. ROUTING SCORES
+- Zero-Shot Score: [X]/5
+- Few-Shot Score: [X]/5
+
+----------------------------------------
+
+3. JSON TEMPLATE SCORE
+- Valid JSON Score: [X]/5
+
+----------------------------------------
+
+4. ONE LIMITATION
+A 5-ticket test set is too small to catch real-world edge cases—such as ambiguous tickets that overlap multiple categories (e.g., a billing error caused by a technical bug). Additionally, models sometimes wrap JSON outputs in markdown backticks (```json ... ```), which can cause strict JSON parsers like json.loads() to fail unless cleaned first.

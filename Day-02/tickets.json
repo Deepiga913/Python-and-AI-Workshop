@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "text": "I was charged twice for my monthly subscription.",
+    "label": "Billing"
+  },
+  {
+    "id": 2,
+    "text": "The app crashes every time I click Export PDF.",
+    "label": "Technical"
+  },
+  {
+    "id": 3,
+    "text": "How do I change my account email address?",
+    "label": "Account"
+  },
+  {
+    "id": 4,
+    "text": "My promo code didn't apply at checkout.",
+    "label": "Billing"
+  },
+  {
+    "id": 5,
+    "text": "Two-factor authentication SMS is not arriving.",
+    "label": "Account"
+  }
+]
