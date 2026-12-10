@@ -21,8 +21,11 @@ This repository contains the completed exercises and outputs for **Day 01** (Env
 │   ├── jsonTest_output.txt  # Output and valid JSON score from json_test.py
 │   └── submission.txt       # Final summary of prompts, scores, and limitations
 │
-└── DAY-03/
-    └── RAG.ipynb            # Retrieval-Augmented Generation (RAG) notebook
+|── DAY-03/
+|    └── RAG.ipynb            # Retrieval-Augmented Generation (RAG) notebook
+│
+└── DAY-04/
+    └── mcp.ipynb            # Tool Calling & Model Context Protocol (MCP) notebook
 
 ---
 
@@ -72,3 +75,15 @@ Stored inside `DAY-03/RAG.ipynb`, using `Qwen/Qwen2.5-3B-Instruct` (or `Qwen/Qwe
 3. **Retrieval Comparison:** Compared exact keyword overlap retrieval against dense vector retrieval (`all-MiniLM-L6-v2` cosine similarity) across sample tickets.
 4. **Grounded vs. Unretrieved Context:** Kept the question, system prompt, and generation settings fixed while varying retrieved policy excerpts with policy ID citations.
 5. **Top-K Lab & Context Experiment:** Evaluated retrieval coverage and grounded answers across `TOP_K` settings and compared full/multi-policy context against targeted policy excerpts.[cite: 2]
+
+---
+
+## DAY-04: Tool Calling & Model Context Protocol (MCP) Assignment
+
+Stored inside `DAY-04/mcp.ipynb`, building an AcmeCloud customer-support assistant using `Qwen/Qwen2.5-3B-Instruct` (or `Qwen/Qwen2.5-1.5B-Instruct` on CPU) with greedy decoding and the `mcp` Python SDK over `stdio` transport:
+
+1. **No-Tool Baseline:** Tested the assistant without external tools on live refund status queries (`R101`) to verify it avoids fabricating customer records.
+2. **Direct Function Calling:** Defined JSON tool schemas (`mcp.types.Tool`), parsed Qwen `<tool_call>` markers, validated arguments via `jsonschema`, and executed local Python functions (`acme_data.py`) in a single round trip.
+3. **MCP Server & Direct Client Invocation:** Implemented an `MCPServer` (`acme_server.py`) exposing tools, URI resources (`acme://support/contact`), and reusable prompts (`support_reply`), and invoked tools directly via `ClientSession` (`tools/list`, `tools/call`) without an LLM.
+4. **LLM + MCP & Host Authorization:** Connected the assistant to dynamically discovered MCP tools while enforcing a host-level `READ_ONLY` allowlist that permits `get_refund_status` and `get_account_status` but denies state-changing actions like `unlock_account`.
+5. **Student Lab Extension:** Dynamically registered `get_account_status` on the MCP server and verified end-to-end discovery, schema validation, and execution (`C102`) without modifying host orchestration or dispatch code[cite: 1].
